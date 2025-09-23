@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Submission {
+  id         String   @id @default(uuid())
+  idNumber   String?
+  data       Json
+  createdAt  DateTime @default(now())
+}
+
+model Signature {
+  id        String   @id @default(uuid())
+  idNumber  String
+  path      String
+  createdAt DateTime @default(now())
+}
